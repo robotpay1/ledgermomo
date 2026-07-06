@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LedgerMoMo - Tableau de bord</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>📊 LedgerMoMo</h1>
+    <p><%= merchant?.business_name || merchant?.phone %></p>
+  </div>
+
+  <div class="cards">
+    <div class="card green">
+      <h3>Ventes totales</h3>
+      <p><%= totalVentes.toLocaleString() %> FCFA</p>
+    </div>
+    <div class="card red">
+      <h3>Dépenses totales</h3>
+      <p><%= totalDepenses.toLocaleString() %> FCFA</p>
+    </div>
+    <div class="card blue">
+      <h3>Solde</h3>
+      <p><%= solde.toLocaleString() %> FCFA</p>
+    </div>
+    <% if (score) { %>
+    <div class="card purple">
+      <h3>Score crédit</h3>
+      <p><%= score.score %>/100</p>
+    </div>
+    <% } %>
+  </div>
+
+  <% if (anomalies.length > 0) { %>
+  <div class="alert">
+    ⚠️ <%= anomalies.length %> anomalie(s) détectée(s) — vérifie les transactions marquées ci-dessous.
+  </div>
+  <% } %>
+
+  <h2>Transactions récentes</h2>
+  <table>
+    <tr><th>Date</th><th>Type</th><th>Montant</th><th>Catégorie</th><th>Opérateur</th></tr>
+    <% transactions.forEach(t => { %>
+    <tr class="<%= t.is_anomaly ? 'anomaly-row' : '' %>">
+      <td><%= new Date(t.created_at).toLocaleDateString('fr-FR') %></td>
+      <td><%= t.type %></td>
+      <td><%= Number(t.amount).toLocaleString() %> FCFA</td>
+      <td><%= t.category %></td>
+      <td><%= t.operator || '-' %></td>
+    </tr>
+    <% }) %>
+  </table>
+</body>
+</html>
